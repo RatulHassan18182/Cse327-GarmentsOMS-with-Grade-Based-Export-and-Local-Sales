@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design Studio | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking">
+
+  <!-- ================= Top bar ================= -->
+  <header class="topbar">
+    <a href="dashboard.html" class="back-link">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Dashboard
+    </a>
+    <a href="../landing/index.html" class="logo">Garments<span>OMS</span></a>
+    <span class="user-chip"><span class="avatar" id="avatar"></span><span id="userName"></span></span>
+  </header>
+
+  <div class="title-row">
+    <h1>Design your <span>garment.</span></h1>
+    <!-- Steps: click a done step to go back to it -->
+    <nav class="stepper" id="stepper">
+      <button type="button" class="stepper-item" data-go="1"><span>1</span>Garment</button>
+      <i></i>
+      <button type="button" class="stepper-item" data-go="2"><span>2</span>Fabric &amp; colour</button>
+      <i></i>
+      <button type="button" class="stepper-item" data-go="3"><span>3</span>Printing</button>
+      <i></i>
+      <button type="button" class="stepper-item" data-go="4"><span>4</span>Sizes &amp; price</button>
+    </nav>
+  </div>
+
+  <main class="studio">
+    <div class="stage">
+
+      <!-- ================= Step 1: Garment ================= -->
+      <section class="step" data-step="1">
+        <div class="card span-2">
+          <h2>Garment</h2>
+          <div class="garment-grid" id="garmentChoices"></div>
+        </div>
+      </section>
+
+      <!-- ================= Step 2: Fabric & colour ================= -->
+      <section class="step" data-step="2" hidden>
+        <div class="card span-2">
+          <h2><span class="part-no">1</span>Fabric <small>what the garment is made of</small></h2>
+          <div class="fabric-grid" id="fabricChoices"></div>
+        </div>
+        <div class="card span-2">
+          <h2><span class="part-no">2</span>Colour <small id="colorName"></small></h2>
+          <div class="swatches" id="colorChoices"></div>
+        </div>
+      </section>
+
+      <!-- ================= Step 3: Printing ================= -->
+      <section class="step print-step" data-step="3" hidden>
+        <div class="card span-2">
+          <h2><span class="part-no">1</span>How should we print?</h2>
+          <div class="method-grid" id="methodChoices"></div>
+        </div>
+        <div class="card span-2" id="whereCard">
+          <h2><span class="part-no">2</span>Where on the garment? <small>choose one or more</small></h2>
+          <div class="position-grid" id="positionChoices"></div>
+        </div>
+        <div class="card span-2" id="printCard">
+          <h2><span class="part-no">3</span>What goes on each place?</h2>
+          <div class="print-rows" id="printRows"></div>
+          <p class="choice-error" id="printError"></p>
+          <input type="file" id="logoFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div class="card span-2" id="designCard">
+          <h2><span class="part-no">4</span>Design <small>optional</small></h2>
+          <p class="design-help">Have the full design ready (artwork, mock-up or tech pack)? Upload it so our team sees
+            exactly what you want. PNG, JPG or PDF, up to 5 MB.</p>
+          <div id="designFileBox"></div>
+          <p class="choice-error" id="designFileError"></p>
+          <input type="file" id="designFileInput" accept="image/png,image/jpeg,application/pdf" hidden>
+        </div>
+      </section>
+
+      <!-- ================= Step 4: Sizes & price ================= -->
+      <section class="step" data-step="4" hidden>
+        <div class="card">
+          <h2>Quantity per size</h2>
+          <div class="size-grid" id="sizeInputs"></div>
+          <div class="size-total">
+            <span>Total</span>
+            <strong id="sizeTotal">0 pcs</strong>
+            <small id="sizeNote">Minimum order: 50 pieces</small>
+          </div>
+          <p class="choice-error" id="sizeError"></p>
+
+          <form id="quoteForm" novalidate>
+            <div class="field">
+              <label for="styleName">Design name</label>
+              <input type="text" id="styleName" maxlength="120" placeholder="e.g. Summer Team Tee">
+              <small class="error"></small>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="targetPrice">Your target price (৳/pc)</label>
+                <input type="text" id="targetPrice" inputmode="decimal" placeholder="optional">
+                <small class="error"></small>
+              </div>
+              <div class="field">
+                <label for="wantedDelivery">Wanted delivery date</label>
+                <input type="date" id="wantedDelivery">
+                <small class="error"></small>
+              </div>
+            </div>
+            <p class="hint">Delivery date is optional. We need at least 14 days; dates sooner than 30 days add a rush charge.</p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Price breakdown <small>per piece</small></h2>
+          <table class="breakdown">
+            <tbody id="priceLines"></tbody>
+          </table>
+          <div class="price-final">
+            <small class="currency-head">Bangladeshi taka · BDT</small>
+            <div class="bdt"><span>Price per piece</span><strong id="unitPrice">–</strong></div>
+            <div><span id="totalLabel">Total</span><strong id="totalPrice">–</strong></div>
+            <small class="currency-head usd-head">US dollar · USD</small>
+            <div class="usd"><span>Price per piece</span><strong id="unitPriceUSD">–</strong></div>
+            <div><span>Total</span><strong id="totalPriceUSD">–</strong></div>
+            <p class="currency-note">1 USD = <span id="currentExchangeRate">–</span> BDT. Official prices stay in BDT.</p>
+          </div>
+          <p class="price-note">Estimate. Our team confirms the final price in the quotation.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= Summary ================= -->
+    <aside class="card summary">
+      <div class="summary-photo">
+        <img id="sumPhoto" src="" alt="">
+        <span class="color-chip"><span class="dot" id="sumDot"></span><span id="sumColor"></span></span>
+      </div>
+
+      <h2 class="summary-title">Your design</h2>
+      <dl class="spec">
+        <div><dt>Garment</dt><dd id="sumGarment"></dd></div>
+        <div><dt>Fabric</dt><dd id="sumFabric"></dd></div>
+        <div><dt>Printing</dt><dd id="sumPrint"></dd></div>
+        <div><dt>Full design</dt><dd id="sumDesignFile"></dd></div>
+        <div><dt>Quantity</dt><dd id="sumQuantity"></dd></div>
+        <div><dt>Delivery</dt><dd id="sumDelivery"></dd></div>
+      </dl>
+
+      <div class="summary-price">
+        <span>Estimated price</span>
+        <strong id="sumUnit">–</strong>
+        <small id="sumTotal"></small>
+      </div>
+
+      <button type="button" class="btn-main" id="nextBtn">
+        <span id="nextLabel">Continue</span>
+        <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+      <p class="form-message" id="formMessage" role="status"></p>
+      <button type="button" class="link-btn" id="backBtn">Back</button>
+    </aside>
+  </main>
+
+  <!-- ================= Sent! ================= -->
+  <div class="sent" id="sentBox" hidden>
+    <div class="sent-card">
+      <img class="sent-photo" id="sentPhoto" src="" alt="">
+      <p class="kicker">Inquiry <span id="sentId"></span></p>
+      <h2>Design sent!</h2>
+      <p id="sentText">Our team will check your design and send you a quotation.</p>
+      <div class="sent-actions">
+        <a href="inquiries.html" class="btn-main" id="viewInquiryLink">View my inquiries</a>
+        <button type="button" class="link-btn" id="anotherBtn">Design another</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>

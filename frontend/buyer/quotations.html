@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quotations | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="buyer-portal checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Buyer Portal</p>
+          <h1><span class="name">Quotations</span></h1>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+          <input type="search" id="searchInput" placeholder="Search by name or #number">
+        </label>
+      </header>
+
+      <div class="status-tabs" id="statusTabs"></div>
+
+      <div class="inq-layout">
+        <section class="panel inq-list" id="quoteList"></section>
+        <section class="panel inq-detail quote-detail" id="quoteDetail"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- "Place this order?" -->
+  <dialog class="confirm" id="confirmBox">
+    <h3>Place this order?</h3>
+    <p id="confirmText"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn btn-outline" id="confirmNo">Not yet</button>
+      <button type="button" class="btn btn-dark" id="confirmYes">Yes, place order</button>
+    </div>
+  </dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="quotations.js"></script>
+</body>
+</html>

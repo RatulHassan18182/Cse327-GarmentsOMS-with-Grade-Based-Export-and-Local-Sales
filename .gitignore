@@ -1,0 +1,18 @@
+# Build output
+backend/build/
+
+# Local settings with passwords (commit config.example.json only)
+backend/others/config.json
+
+# macOS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Database exports (real data: emails, password hashes). The schema garmentoms_bd.sql stays tracked.
+/*.sql
+!/garmentoms_bd.sql
+others/*.sql
+
+# Editor index (clangd)
+backend/.cache/

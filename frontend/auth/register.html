@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <main class="auth">
+
+    <!-- ================= Left: brand + progress ================= -->
+    <aside class="side">
+      <svg class="side-thread" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 120 C 160 180, 120 360, 260 420 S 380 640, 440 700"/>
+      </svg>
+
+      <div class="side-top">
+        <a href="../landing/index.html" class="logo">Garments<span>OMS</span></a>
+        <a href="../landing/index.html" class="home-link">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Home
+        </a>
+      </div>
+
+      <div class="side-body">
+        <p class="side-kicker">Create your account</p>
+        <h2>Join the platform that runs the <span>garment floor.</span></h2>
+
+        <ol class="steps" id="stepList">
+          <li class="step current" data-step="0">
+            <span class="step-dot">1</span>
+            <div><strong>Personal details</strong><small>Name, phone and address</small></div>
+          </li>
+          <li class="step" data-step="1">
+            <span class="step-dot">2</span>
+            <div><strong>Account</strong><small>Username, email and role</small></div>
+          </li>
+          <li class="step" data-step="2">
+            <span class="step-dot">3</span>
+            <div><strong>Security</strong><small>Choose a strong password</small></div>
+          </li>
+        </ol>
+      </div>
+
+      <p class="side-foot">Already have an account? <a href="login.html">Log in</a></p>
+    </aside>
+
+    <!-- ================= Right: form ================= -->
+    <section class="main">
+      <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+      <form id="registerForm" class="form" novalidate>
+
+        <!-- Step 1: Personal -->
+        <fieldset class="panel active" data-panel="0">
+          <header class="panel-head">
+            <p class="step-count">Step 1 of 3</p>
+            <h1>Personal details</h1>
+            <p>Tell us who you are. This appears on your orders and invoices.</p>
+          </header>
+
+          <div class="row">
+            <div class="field">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" placeholder="e.g. Ratul" autocomplete="given-name">
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" placeholder="e.g. Hassan" autocomplete="family-name">
+              <small class="error"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <div class="input-prefix">
+              <span>+88</span>
+              <input type="tel" id="phone" name="phone" placeholder="01XXXXXXXXX" autocomplete="tel" inputmode="numeric" maxlength="11">
+            </div>
+            <small class="error"></small>
+          </div>
+
+          <div class="field">
+            <label for="address">Address</label>
+            <textarea id="address" name="address" rows="2" placeholder="House, road, area, city" autocomplete="street-address"></textarea>
+            <small class="error"></small>
+          </div>
+        </fieldset>
+
+        <!-- Step 2: Account -->
+        <fieldset class="panel" data-panel="1">
+          <header class="panel-head">
+            <p class="step-count">Step 2 of 3</p>
+            <h1>Account</h1>
+            <p>How you will sign in, and what you will use GarmentsOMS for.</p>
+          </header>
+
+          <div class="row">
+            <div class="field">
+              <label for="username">Username</label>
+              <input type="text" id="username" name="username" placeholder="Used for login" autocomplete="username">
+              <small class="error"></small>
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" autocomplete="email">
+              <small class="error"></small>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label">Register As</span>
+            <div class="role-grid">
+              <label class="role-card">
+                <input type="radio" name="role" value="customer">
+                <span class="role-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+                <strong>Customer</strong>
+                <small>Shop surplus garments.</small>
+              </label>
+              <label class="role-card">
+                <input type="radio" name="role" value="buyer">
+                <span class="role-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+                <strong>Buyer</strong>
+                <small>Place export orders.</small>
+              </label>
+              <label class="role-card">
+                <input type="radio" name="role" value="staff">
+                <span class="role-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.8 3 6"/></svg></span>
+                <strong>Factory Staff</strong>
+                <small>Work in the factory team.</small>
+              </label>
+            </div>
+            <small class="error"></small>
+          </div>
+
+          <!-- Shown only when "Factory Staff" is chosen -->
+          <div class="field staff-roles" id="staffRoles" hidden>
+            <span class="label">Your team role</span>
+            <div class="role-grid role-grid-small">
+              <label class="role-card role-card-small">
+                <input type="radio" name="staffRole" value="merchandiser">
+                <strong>Merchandiser</strong>
+              </label>
+              <label class="role-card role-card-small">
+                <input type="radio" name="staffRole" value="store_officer">
+                <strong>Store Officer</strong>
+              </label>
+              <label class="role-card role-card-small">
+                <input type="radio" name="staffRole" value="qc_inspector">
+                <strong>QC Inspector</strong>
+              </label>
+              <label class="role-card role-card-small">
+                <input type="radio" name="staffRole" value="production_manager">
+                <strong>Production Manager</strong>
+              </label>
+            </div>
+            <small class="staff-note">Staff accounts are checked by the admin first. After you verify your email,
+              you can log in once the admin approves you (we email you).</small>
+            <small class="error"></small>
+          </div>
+        </fieldset>
+
+        <!-- Step 3: Security -->
+        <fieldset class="panel" data-panel="2">
+          <header class="panel-head">
+            <p class="step-count">Step 3 of 3</p>
+            <h1>Security</h1>
+            <p>Choose a password you don't use anywhere else.</p>
+          </header>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input type="password" id="password" name="password" placeholder="Min. 6 characters" autocomplete="new-password">
+              <button type="button" class="toggle-pass" data-target="password">Show</button>
+            </div>
+            <div class="strength" id="strength">
+              <div class="strength-bars"><i></i><i></i><i></i><i></i></div>
+              <span class="strength-label" id="strengthLabel">Use letters, numbers and a symbol</span>
+            </div>
+            <small class="error"></small>
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <div class="password-wrap">
+              <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Type it again" autocomplete="new-password">
+              <button type="button" class="toggle-pass" data-target="confirmPassword">Show</button>
+            </div>
+            <small class="error"></small>
+          </div>
+
+          <div class="summary" id="summary"></div>
+        </fieldset>
+
+        <!-- Navigation -->
+        <div class="form-nav">
+          <button type="button" class="btn btn-ghost" id="backBtn" hidden>
+            <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Back
+          </button>
+          <button type="submit" class="btn btn-dark" id="nextBtn">
+            <span id="nextLabel">Continue</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+
+      <p class="mobile-foot">Already have an account? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+
+  <script src="register.js"></script>
+</body>
+</html>

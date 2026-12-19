@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders | GarmentsOMS Merchandiser</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Merchandiser</p>
+          <h1>Purchase <span class="name">Orders</span></h1>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+          <input type="search" id="searchInput" placeholder="Search buyer, design or PO">
+        </label>
+      </header>
+
+      <div class="status-tabs" id="statusTabs"></div>
+
+      <div class="work-layout">
+        <!-- 1. All orders -->
+        <section class="panel inq-list" id="orderList"></section>
+
+        <!-- 2. The order and the buyer -->
+        <section class="panel inq-detail" id="orderDetail"></section>
+
+        <!-- 3. Next step, delivery date, samples, steps -->
+        <section class="panel quote-panel" id="actionPanel"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Cancel an order: the reason goes to the buyer -->
+  <dialog class="confirm sample-dialog" id="cancelBox" aria-labelledby="cancelTitle">
+    <form id="cancelForm" novalidate>
+      <h3 id="cancelTitle">Cancel this order?</h3>
+      <p>Production stops and the buyer is told why. Pieces already finished go to the surplus shop;
+        materials already given out stay used. This can't be undone.</p>
+      <div class="field">
+        <label for="cancelReason">Reason <span class="muted">(the buyer sees it)</span></label>
+        <textarea id="cancelReason" rows="3" maxlength="255" placeholder="e.g. The buyer cancelled the order by email on 30 Nov."></textarea>
+      </div>
+      <p class="form-message" id="cancelMessage" role="status"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" id="cancelKeep">Keep the order</button>
+        <button type="submit" class="btn btn-dark" id="cancelSend">Cancel order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="../shared/order-view.js"></script>
+  <script src="orders.js"></script>
+</body>
+</html>

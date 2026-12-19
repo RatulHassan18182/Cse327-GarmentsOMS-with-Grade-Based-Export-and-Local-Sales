@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verify Email | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <main class="auth">
+
+    <!-- ================= Left: brand panel ================= -->
+    <aside class="side">
+      <svg class="side-thread" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 120 C 160 180, 120 360, 260 420 S 380 640, 440 700"/>
+      </svg>
+
+      <div class="side-top">
+        <a href="../landing/index.html" class="logo">Garments<span>OMS</span></a>
+        <a href="../landing/index.html" class="home-link">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Home
+        </a>
+      </div>
+
+      <div class="side-body">
+        <p class="side-kicker">One last step</p>
+        <h2>Check your inbox, then <span>you're in.</span></h2>
+
+        <ul class="side-points">
+          <li>We sent a 6-digit code to your email</li>
+          <li>The code works for 15 minutes</li>
+          <li>Not there? Check spam, or send it again</li>
+        </ul>
+      </div>
+
+      <p class="side-foot">Already verified? <a href="login.html">Log in</a></p>
+    </aside>
+
+    <!-- ================= Right: form ================= -->
+    <section class="main">
+      <form id="verifyForm" class="form form-narrow" novalidate>
+        <header class="panel-head">
+          <p class="step-count">Verify email</p>
+          <h1>Enter your code</h1>
+          <p>We sent a 6-digit code to <strong id="emailText">your email</strong>.</p>
+        </header>
+
+        <div class="field">
+          <label for="code">Verification Code</label>
+          <!-- 6 boxes, one digit each. code-boxes.js joins them into the code. -->
+          <div class="code-boxes" id="codeBoxes">
+            <input type="text" id="code" class="code-box" inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit 1">
+            <input type="text" class="code-box" inputmode="numeric" maxlength="1" aria-label="Digit 2">
+            <input type="text" class="code-box" inputmode="numeric" maxlength="1" aria-label="Digit 3">
+            <span class="code-dash" aria-hidden="true"></span>
+            <input type="text" class="code-box" inputmode="numeric" maxlength="1" aria-label="Digit 4">
+            <input type="text" class="code-box" inputmode="numeric" maxlength="1" aria-label="Digit 5">
+            <input type="text" class="code-box" inputmode="numeric" maxlength="1" aria-label="Digit 6">
+          </div>
+          <small class="error"></small>
+        </div>
+
+        <div class="form-nav">
+          <button type="submit" class="btn btn-dark" id="verifyBtn">
+            <span id="verifyLabel">Verify Email</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="form-message" id="formMessage" role="status"></p>
+
+        <p class="resend">Didn't get it? <button type="button" class="resend-btn" id="resendBtn">Send again</button></p>
+      </form>
+
+      <p class="mobile-foot">Already verified? <a href="login.html">Log in</a></p>
+    </section>
+  </main>
+
+  <script src="code-boxes.js"></script>
+  <script src="verify.js"></script>
+</body>
+</html>

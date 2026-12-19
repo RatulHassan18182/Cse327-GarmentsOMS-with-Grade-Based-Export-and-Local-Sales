@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GarmentsOMS | Redefining the Way Fashion Moves</title>
+  <meta name="description" content="GarmentsOMS brings garment production, inventory, orders and fashion business operations together in one seamless platform.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!--
+    Garment line drawings, reused by every image placeholder.
+    A placeholder shows until the matching photo exists in frontend/assets/images/
+    (see frontend/assets/images/README.md for file names).
+  -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="g-shirt" viewBox="0 0 100 120">
+      <path d="M30 10 L18 16 L6 50 L16 54 L24 34 L24 112 L76 112 L76 34 L84 54 L94 50 L82 16 L70 10 L60 14 L50 24 L40 14 Z"/>
+      <path d="M40 14 L44 6 L56 6 L60 14 M50 24 V112 M8 44 L18 48 M92 44 L82 48 M30 40 h12 v12 h-12 z"/>
+      <circle cx="50" cy="36" r="1.2"/><circle cx="50" cy="54" r="1.2"/><circle cx="50" cy="72" r="1.2"/><circle cx="50" cy="90" r="1.2"/>
+    </symbol>
+    <symbol id="g-tee" viewBox="0 0 100 120">
+      <path d="M32 12 L16 18 L6 38 L18 44 L26 32 L26 110 L74 110 L74 32 L82 44 L94 38 L84 18 L68 12 Q50 28 32 12 Z"/>
+      <path d="M36 14 Q50 24 64 14 M9 33 L20 39 M91 33 L80 39 M26 102 H74"/>
+    </symbol>
+    <symbol id="g-trousers" viewBox="0 0 100 120">
+      <path d="M28 8 H72 L78 112 H56 L50 40 L44 112 H22 Z"/>
+      <path d="M28 16 H72 M50 16 V36 M33 16 Q37 26 30 31 M67 16 Q63 26 70 31 M23 104 H44 M56 104 H77"/>
+    </symbol>
+    <symbol id="g-jacket" viewBox="0 0 100 120">
+      <path d="M34 10 L18 16 L8 70 L20 72 L24 36 L24 108 L48 108 L48 30 L40 10 Z M66 10 L82 16 L92 70 L80 72 L76 36 L76 108 L52 108 L52 30 L60 10 Z"/>
+      <path d="M40 10 Q50 2 60 10 M30 76 h12 M58 76 h12 M24 98 H48 M52 98 H76"/>
+      <path d="M50 30 V108" stroke-dasharray="2 2"/>
+    </symbol>
+    <symbol id="g-hoodie" viewBox="0 0 100 120">
+      <path d="M30 20 L16 24 L8 80 L18 82 L26 44 L26 108 L74 108 L74 44 L82 82 L92 80 L84 24 L70 20"/>
+      <path d="M30 20 Q30 2 50 2 Q70 2 70 20 Q50 34 30 20 Z M36 80 H64 L68 96 H32 Z M46 28 V40 M54 28 V40 M26 100 H74"/>
+    </symbol>
+  </svg>
+
+  <!-- Floating decorative shapes (whole page) -->
+  <div class="floaters" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="nav" id="nav">
+    <div class="nav-pill">
+      <a href="#home" class="logo">Garments<span>OMS</span></a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#collections">Collections</a>
+        <a href="../shop/index.html">Surplus Shop</a>
+        <a href="#about">About Us</a>
+        <a href="#features">Features</a>
+        <a href="#contact">Contact</a>
+        <span class="nav-actions-mobile">
+          <a href="../auth/login.html" class="btn btn-ghost">Login</a>
+          <a href="../auth/register.html" class="btn btn-dark">Get Started</a>
+        </span>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="../auth/login.html" class="nav-login">Login</a>
+        <a href="../auth/register.html" class="btn btn-dark btn-sm">Get Started</a>
+      </div>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <section class="hero screen" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="kicker enter" style="--d: .1s"><span class="dot"></span> Garment Order Management System</p>
+
+          <h1 class="hero-title">
+            <span class="enter" style="--d: .2s">Redefining</span>
+            <span class="enter" style="--d: .32s">the Way <em>Fashion</em></span>
+            <span class="enter" style="--d: .44s">Moves.</span>
+          </h1>
+
+          <p class="hero-lead enter" style="--d: .6s">
+            Bringing garment production, inventory, orders, and fashion business
+            operations together in one seamless platform.
+          </p>
+
+          <div class="hero-actions enter" style="--d: .72s">
+            <a href="../shop/index.html" class="btn btn-dark btn-lg">Explore Collection</a>
+            <a href="#about" class="btn-link">
+              <span class="arrow-circle">
+                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+              Discover More
+            </a>
+          </div>
+
+          <div class="hero-note enter" style="--d: .86s">
+            <div class="mini-stack">
+              <span style="--c: var(--slate)"></span>
+              <span style="--c: var(--camel)"></span>
+              <span style="--c: var(--charcoal)"></span>
+            </div>
+            <p>From the cutting floor to the customer.<br><strong>One platform, every order.</strong></p>
+          </div>
+        </div>
+
+        <div class="hero-visual enter" style="--d: .3s">
+          <div class="hero-shape"></div>
+          <div class="hero-ring"></div>
+
+          <!-- Cut-out model standing in front of an arch; the head rises above it -->
+          <figure class="hero-figure">
+            <div class="hero-arch"></div>
+            <div class="hero-pop">
+              <img class="hero-cutout" src="../assets/images/hero-model.png" alt="Model wearing a black and blue hoodie" width="1000" height="1021" fetchpriority="high">
+            </div>
+          </figure>
+
+          <!-- Rotating circular badge -->
+          <div class="badge-spin" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="circle" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0"/></defs>
+              <text><textPath href="#circle" textLength="286" lengthAdjust="spacing">Crafted in Bangladesh · Made to Move · </textPath></text>
+            </svg>
+            <span class="badge-core">
+              <svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg>
+            </span>
+          </div>
+
+          <!-- Floating grade chip -->
+          <div class="chip chip-grade">
+            <span class="grade-circle">A</span>
+            <div>
+              <strong>Export ready</strong>
+              <small>Quality graded</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= COLLECTIONS ================= -->
+    <section class="section collections screen" id="collections">
+      <svg class="wave wave-top" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120 V60 C 240 0, 480 0, 720 50 S 1200 110, 1440 40 V120 Z"/>
+      </svg>
+
+      <div class="container">
+        <header class="center-head reveal">
+          <p class="kicker"><span class="dot"></span> Featured Collections</p>
+          <h2>Built for the <em>everyday wardrobe</em></h2>
+        </header>
+
+        <div class="collection-grid">
+          <a href="../shop/index.html#shirts" class="collection c-shirts reveal" style="--d: 0s">
+            <div class="frame tone-beige">
+              <div class="placeholder"><svg><use href="#g-shirt"/></svg></div>
+              <img class="photo" src="../assets/images/collection-shirts.jpg" alt="Man in a blue denim shirt" width="1000" height="1500" loading="lazy">
+            </div>
+            <div class="collection-info">
+              <span class="count">Collection 01</span>
+              <h3>Men's Shirts</h3>
+            </div>
+            <span class="collection-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+
+          <a href="../shop/index.html#tshirts" class="collection c-tees reveal" style="--d: .1s">
+            <div class="frame tone-sage">
+              <div class="placeholder"><svg><use href="#g-tee"/></svg></div>
+              <img class="photo" src="../assets/images/collection-tshirts.jpg" alt="Man in a black oversized T-shirt" width="1600" height="1067" loading="lazy">
+            </div>
+            <div class="collection-info">
+              <span class="count">Collection 02</span>
+              <h3>T-Shirts</h3>
+            </div>
+            <span class="collection-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+
+          <a href="../shop/index.html#trousers" class="collection c-trousers reveal" style="--d: .2s">
+            <div class="frame tone-cream">
+              <div class="placeholder"><svg><use href="#g-trousers"/></svg></div>
+              <img class="photo" src="../assets/images/collection-trousers.jpg" alt="Stacks of folded denim trousers" width="1600" height="1067" loading="lazy">
+            </div>
+            <div class="collection-info">
+              <span class="count">Collection 03</span>
+              <h3>Trousers</h3>
+            </div>
+            <span class="collection-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+
+          <a href="../shop/index.html#jackets" class="collection c-jackets reveal" style="--d: .1s">
+            <div class="frame tone-beige">
+              <div class="placeholder"><svg><use href="#g-jacket"/></svg></div>
+              <img class="photo" src="../assets/images/collection-jackets.jpg" alt="Man in a black leather jacket" width="1000" height="1500" loading="lazy">
+            </div>
+            <div class="collection-info">
+              <span class="count">Collection 04</span>
+              <h3>Jackets</h3>
+            </div>
+            <span class="collection-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+
+          <a href="../shop/index.html#casual" class="collection c-casual reveal" style="--d: .2s">
+            <div class="frame tone-sage">
+              <div class="placeholder"><svg><use href="#g-hoodie"/></svg></div>
+              <img class="photo" src="../assets/images/collection-casual.jpg" alt="Man in a black hoodie" width="1000" height="1500" loading="lazy">
+            </div>
+            <div class="collection-info">
+              <span class="count">Collection 05</span>
+              <h3>Casual Wear</h3>
+            </div>
+            <span class="collection-arrow"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+          </a>
+        </div>
+      </div>
+
+      <svg class="wave wave-bottom" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 0 V70 C 300 130, 600 20, 900 60 S 1300 100, 1440 50 V0 Z"/>
+      </svg>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section class="section about screen" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <figure class="frame frame-arch about-main tone-beige">
+            <div class="placeholder"><svg><use href="#g-shirt"/></svg><span>Factory / atelier · 4:5</span></div>
+            <img class="photo" src="../assets/images/about-atelier.jpg" alt="Industrial sewing machine with thread spools" width="700" height="875" loading="lazy">
+          </figure>
+          <figure class="frame frame-circle about-small tone-sage">
+            <div class="placeholder"><svg><use href="#g-tee"/></svg></div>
+            <img class="photo" src="../assets/images/about-fabric.jpg" alt="Close-up of folded denim" width="400" height="400" loading="lazy">
+          </figure>
+          <div class="about-stamp">
+            <strong>One</strong>
+            <span>platform for the whole garment business</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal" style="--d: .15s">
+          <p class="kicker"><span class="dot"></span> About GarmentsOMS</p>
+          <h2>The quiet system behind <em>every garment</em></h2>
+          <p>
+            GarmentsOMS is a centralized platform for garment businesses. It replaces scattered
+            spreadsheets, phone calls and paper files with one clear place to run the whole operation,
+            from the first buyer order to the final delivery.
+          </p>
+
+          <ul class="pill-list">
+            <li>Order Management</li>
+            <li>Inventory Management</li>
+            <li>Production Tracking</li>
+            <li>Customer Management</li>
+            <li>Garment Business Operations</li>
+          </ul>
+
+          <a href="#features" class="btn-link">
+            <span class="arrow-circle"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            See the features
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FEATURES ================= -->
+    <section class="section features screen" id="features">
+      <div class="container">
+        <header class="split-head reveal">
+          <div>
+            <p class="kicker"><span class="dot"></span> Platform Features</p>
+            <h2>Everything stitched <em>together</em></h2>
+          </div>
+          <p>Simple tools for each part of the business, designed to stay out of the way.</p>
+        </header>
+
+        <div class="feature-flow">
+          <article class="feat feat-a reveal" style="--d: 0s">
+            <span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="3"/><path d="M9 4h6v3H9zM8.5 11h7M8.5 15h5"/></svg></span>
+            <h3>Order Management</h3>
+            <p>Create, follow and update every buyer order through clear stages.</p>
+          </article>
+
+          <article class="feat feat-b reveal" style="--d: .08s">
+            <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span>
+            <h3>Inventory</h3>
+            <p>Know what fabric and finished stock you have, and where it is.</p>
+          </article>
+
+          <article class="feat feat-c reveal" style="--d: .16s">
+            <span class="feat-icon"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="3" rx="1.5"/><rect x="6" y="18" width="12" height="3" rx="1.5"/><path d="M8 6v12M16 6v12M8 9l8 3M8 13l8 3"/></svg></span>
+            <h3>Production Tracking</h3>
+            <p>See each order move from cutting to stitching to finishing.</p>
+          </article>
+
+          <article class="feat feat-d reveal" style="--d: .24s">
+            <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M3 12V5a2 2 0 0 1 2-2h7l9 9-9 9z"/><circle cx="8" cy="8" r="1.5"/></svg></span>
+            <h3>Grade-Based Export</h3>
+            <p>Grade finished goods. The best go to export buyers, the rest to the local shop.</p>
+          </article>
+
+          <article class="feat feat-e reveal" style="--d: .32s">
+            <span class="feat-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M16 4.5a3.5 3.5 0 0 1 0 7M18 14c2 .7 3 2.8 3 6"/></svg></span>
+            <h3>Customer Management</h3>
+            <p>Keep buyers, customers and their history in one place.</p>
+          </article>
+
+          <article class="feat feat-f reveal" style="--d: .4s">
+            <span class="feat-icon"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+            <h3>Surplus Shop</h3>
+            <p>Sell surplus garments locally instead of leaving them in the warehouse.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT / CTA ================= -->
+    <section class="section contact screen" id="contact">
+      <div class="container">
+        <div class="cta-panel reveal">
+          <span class="cta-blob" aria-hidden="true"></span>
+          <div class="cta-copy">
+            <p class="kicker kicker-light"><span class="dot"></span> Get in touch</p>
+            <h2>Ready to move <em>fashion forward?</em></h2>
+            <p>Bring your orders, stock and production into one calm, organised place.</p>
+            <div class="hero-actions">
+              <a href="../auth/register.html" class="btn btn-light btn-lg">Get Started</a>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@example.com&su=Hello%20GarmentsOMS" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg">Contact Us</a>
+            </div>
+          </div>
+          <figure class="frame frame-arch cta-frame tone-beige">
+            <div class="placeholder"><svg><use href="#g-jacket"/></svg></div>
+            <img class="photo" src="../assets/images/cta-model.jpg" alt="Male model in a black jacket" width="500" height="625" loading="lazy">
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="logo">Garments<span>OMS</span></a>
+        <p>A garment order management platform for production, inventory, orders and sales, all in one place.</p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collections">Collections</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#features">Features</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Account</h4>
+        <ul>
+          <li><a href="../auth/login.html">Login</a></li>
+          <li><a href="../auth/register.html">Get Started</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@example.com" target="_blank" rel="noopener">contact@example.com</a></li>
+          <li>Dhaka, Bangladesh</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>&copy; <span id="year"></span> GarmentsOMS. All rights reserved.</span>
+      <a href="#home" class="to-top">Back to top ↑</a>
+    </div>
+
+    <p class="footer-word" aria-hidden="true">GarmentsOMS</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

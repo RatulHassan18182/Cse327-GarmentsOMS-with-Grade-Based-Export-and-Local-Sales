@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock | GarmentsOMS Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Store Officer</p>
+          <h1>Store <span class="name">Stock</span></h1>
+        </div>
+        <div class="top-actions">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+            <input type="search" id="searchInput" placeholder="Search material or supplier">
+          </label>
+          <button type="button" class="btn btn-dark" id="newMaterialBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New material
+          </button>
+        </div>
+      </header>
+
+      <div class="status-tabs" id="statusTabs"></div>
+
+      <div class="work-layout">
+        <!-- 1. All materials -->
+        <section class="panel inq-list" id="materialList"></section>
+
+        <!-- 2. The material: stock, value, moves -->
+        <section class="panel inq-detail" id="materialDetail"></section>
+
+        <!-- 3. Stock in / out -->
+        <section class="panel quote-panel" id="movePanel"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- New / edit material -->
+  <dialog class="confirm sample-dialog" id="materialBox">
+    <form id="materialForm" novalidate>
+      <h3 id="materialBoxTitle">New material</h3>
+      <p id="materialBoxText">Fabric, small parts (thread, buttons, labels) or packaging the store keeps.</p>
+
+      <div class="field">
+        <label for="mName">Name</label>
+        <input type="text" id="mName" maxlength="160" placeholder="e.g. Single jersey cotton 160 GSM">
+        <small class="error" data-for="name"></small>
+      </div>
+      <div class="dialog-row">
+        <div class="field">
+          <label for="mCategory">Category</label>
+          <select id="mCategory"></select>
+          <small class="error" data-for="category"></small>
+        </div>
+        <div class="field">
+          <label for="mUnit">Unit</label>
+          <input type="text" id="mUnit" maxlength="20" list="unitList" placeholder="kg, m, pcs…">
+          <datalist id="unitList"><option>kg</option><option>m</option><option>yd</option><option>pcs</option><option>cone</option><option>roll</option><option>set</option></datalist>
+          <small class="error" data-for="unit"></small>
+        </div>
+      </div>
+      <div class="dialog-row">
+        <div class="field">
+          <label for="mPrice">Price per unit (৳)</label>
+          <input type="number" id="mPrice" min="0" step="0.01">
+          <small class="error" data-for="unitPrice"></small>
+        </div>
+        <div class="field">
+          <label for="mReorder">Low-stock alert below</label>
+          <input type="number" id="mReorder" min="0" step="any">
+          <small class="error" data-for="reorderLevel"></small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="mSupplier">Usual supplier</label>
+        <select id="mSupplier"></select>
+        <small class="error" data-for="supplierId"></small>
+      </div>
+      <label class="check-line" id="mActiveLine">
+        <input type="checkbox" id="mActive"> In use <span class="muted">(untick to switch it off; its history stays)</span>
+      </label>
+
+      <p class="form-message" id="materialMessage" role="status"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" id="materialCancel">Cancel</button>
+        <button type="submit" class="btn btn-dark" id="materialSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="../shared/materials-view.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="stock.js"></script>
+</body>
+</html>

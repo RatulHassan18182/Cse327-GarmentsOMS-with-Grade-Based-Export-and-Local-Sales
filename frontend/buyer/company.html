@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Company | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="buyer-portal checking">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Buyer Portal</p>
+          <h1>My <span class="name">Company</span></h1>
+        </div>
+      </header>
+
+      <div class="company-layout">
+
+        <!-- ================= Form ================= -->
+        <form id="companyForm" class="panel form-panel" novalidate>
+          <div class="panel-head">
+            <h3>Company details</h3>
+            <p>Used on your quotations, orders and shipping papers.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field">
+              <label for="companyName">Company Name</label>
+              <input type="text" id="companyName" name="companyName" placeholder="e.g. Nordic Wear Ltd." maxlength="160">
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="country">Country</label>
+              <input type="text" id="country" name="country" placeholder="e.g. Germany" list="countryList" maxlength="80">
+              <!-- Suggestions while typing; any country can be typed -->
+              <datalist id="countryList">
+                <option value="Bangladesh"><option value="United States"><option value="United Kingdom">
+                <option value="Germany"><option value="France"><option value="Netherlands">
+                <option value="Spain"><option value="Italy"><option value="Sweden">
+                <option value="Denmark"><option value="Canada"><option value="Australia">
+                <option value="Japan"><option value="India"><option value="United Arab Emirates">
+              </datalist>
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="email">Company Email</label>
+              <input type="email" id="email" name="email" placeholder="orders@company.com" maxlength="160">
+              <small class="error"></small>
+            </div>
+
+            <div class="field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" placeholder="e.g. +49 30 1234567" maxlength="30">
+              <small class="error"></small>
+            </div>
+
+            <div class="field field-wide">
+              <label for="address">Address</label>
+              <textarea id="address" name="address" rows="2" placeholder="Street, city, postcode" maxlength="500"></textarea>
+              <small class="error"></small>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <p class="form-message" id="formMessage" role="status"></p>
+            <button type="submit" class="btn btn-dark" id="saveBtn">
+              <span id="saveLabel">Save Changes</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- ================= Side card ================= -->
+        <aside class="panel info-panel">
+          <!-- Profile picture: initials until one is uploaded -->
+          <div class="photo-picker">
+            <div class="info-avatar" id="companyInitials">–</div>
+            <div class="photo-actions">
+              <button type="button" class="photo-btn" id="photoPick">Add picture</button>
+              <button type="button" class="photo-btn danger" id="photoRemove" hidden>Remove</button>
+            </div>
+            <p class="photo-message" id="photoMessage" role="status"></p>
+            <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden>
+          </div>
+          <h3 id="companyTitle">Your company</h3>
+          <p class="info-sub" id="companySub">Add your country</p>
+
+          <div class="progress">
+            <div class="progress-top">
+              <span>Profile complete</span>
+              <strong id="progressText">0%</strong>
+            </div>
+            <div class="progress-bar"><span id="progressBar"></span></div>
+          </div>
+
+          <ul class="checklist" id="checklist"></ul>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/photo-picker.js"></script>
+  <script src="company.js"></script>
+</body>
+</html>

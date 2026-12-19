@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Factory settings | GarmentsOMS Admin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Admin</p>
+          <h1>Factory <span class="name">Settings</span></h1>
+        </div>
+      </header>
+
+      <div class="settings-grid">
+        <!-- 1. Sewing lines (production planning) -->
+        <section class="panel" id="linesPanel"></section>
+
+        <!-- 2. Defect types (QC inspection) -->
+        <section class="panel" id="defectsPanel"></section>
+
+        <!-- 3. Grade prices (QC grading and the surplus shop) -->
+        <section class="panel" id="gradesPanel"></section>
+
+        <!-- 4. Currency exchange rate -->
+        <section class="panel" id="exchangeRatePanel"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Change a line or a defect type -->
+  <dialog class="confirm settings-dialog" id="editBox">
+    <form id="editForm" novalidate></form>
+  </dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

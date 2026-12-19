@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suppliers | GarmentsOMS Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Store Officer</p>
+          <h1><span class="name">Suppliers</span></h1>
+        </div>
+        <div class="top-actions">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+            <input type="search" id="searchInput" placeholder="Search supplier or contact">
+          </label>
+          <button type="button" class="btn btn-dark" id="newSupplierBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New supplier
+          </button>
+        </div>
+      </header>
+
+      <div class="status-tabs" id="statusTabs"></div>
+
+      <div class="work-layout">
+        <!-- 1. All suppliers -->
+        <section class="panel inq-list" id="supplierList"></section>
+
+        <!-- 2. The supplier: contact and numbers -->
+        <section class="panel inq-detail" id="supplierDetail"></section>
+
+        <!-- 3. What we buy from them -->
+        <section class="panel quote-panel" id="materialsPanel"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- New / edit supplier -->
+  <dialog class="confirm sample-dialog" id="supplierBox">
+    <form id="supplierForm" novalidate>
+      <h3 id="supplierBoxTitle">New supplier</h3>
+      <p id="supplierBoxText">A company the store buys materials from.</p>
+
+      <div class="field">
+        <label for="sName">Company name</label>
+        <input type="text" id="sName" maxlength="160" placeholder="e.g. Ashulia Knit Fabrics">
+        <small class="error" data-for="name"></small>
+      </div>
+      <div class="dialog-row">
+        <div class="field">
+          <label for="sContact">Contact person <span class="muted">(optional)</span></label>
+          <input type="text" id="sContact" maxlength="120">
+          <small class="error" data-for="contact"></small>
+        </div>
+        <div class="field">
+          <label for="sPhone">Phone <span class="muted">(optional)</span></label>
+          <input type="tel" id="sPhone" maxlength="30" placeholder="+880…">
+          <small class="error" data-for="phone"></small>
+        </div>
+      </div>
+      <div class="field">
+        <label for="sAddress">Address <span class="muted">(optional)</span></label>
+        <textarea id="sAddress" rows="2" maxlength="500"></textarea>
+        <small class="error" data-for="address"></small>
+      </div>
+      <label class="check-line" id="sActiveLine">
+        <input type="checkbox" id="sActive"> We still buy from them <span class="muted">(untick to switch off)</span>
+      </label>
+
+      <p class="form-message" id="supplierMessage" role="status"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" id="supplierCancel">Cancel</button>
+        <button type="submit" class="btn btn-dark" id="supplierSave">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="../shared/materials-view.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="suppliers.js"></script>
+</body>
+</html>

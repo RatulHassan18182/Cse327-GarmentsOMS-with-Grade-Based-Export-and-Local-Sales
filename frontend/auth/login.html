@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log In | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <main class="auth">
+
+    <!-- ================= Left: brand panel ================= -->
+    <aside class="side">
+      <svg class="side-thread" viewBox="0 0 400 800" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-20 120 C 160 180, 120 360, 260 420 S 380 640, 440 700"/>
+      </svg>
+
+      <div class="side-top">
+        <a href="../landing/index.html" class="logo">Garments<span>OMS</span></a>
+        <a href="../landing/index.html" class="home-link">
+          <svg viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Home
+        </a>
+      </div>
+
+      <div class="side-body">
+        <p class="side-kicker">Welcome back</p>
+        <h2>Pick up right where the <span>floor left off.</span></h2>
+
+        <ul class="side-points">
+          <li>Follow every order from cutting to delivery</li>
+          <li>See graded stock for export and the local shop</li>
+          <li>Get updates the moment an order moves</li>
+        </ul>
+      </div>
+
+      <p class="side-foot">New to GarmentsOMS? <a href="register.html">Create an account</a></p>
+    </aside>
+
+    <!-- ================= Right: form ================= -->
+    <section class="main">
+      <form id="loginForm" class="form form-narrow" novalidate>
+        <header class="panel-head">
+          <p class="step-count">Log in</p>
+          <h1>Welcome back</h1>
+          <p>Log in with your username or email.</p>
+        </header>
+
+        <div class="field">
+          <label for="usernameOrEmail">Username or Email</label>
+          <input type="text" id="usernameOrEmail" name="usernameOrEmail" placeholder="e.g. ratul123 or you@email.com" autocomplete="username">
+          <small class="error"></small>
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label for="password">Password</label>
+            <a href="forgot-password.html" class="forgot-link">Forgot password?</a>
+          </div>
+          <div class="password-wrap">
+            <input type="password" id="password" name="password" placeholder="Your password" autocomplete="current-password">
+            <button type="button" class="toggle-pass" data-target="password">Show</button>
+          </div>
+          <small class="error"></small>
+        </div>
+
+        <div class="form-nav">
+          <button type="submit" class="btn btn-dark" id="loginBtn">
+            <span id="loginLabel">Log In</span>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <p class="form-message" id="formMessage" role="status"></p>
+      </form>
+
+      <p class="mobile-foot">New to GarmentsOMS? <a href="register.html">Create an account</a></p>
+    </section>
+  </main>
+
+  <script src="../shared/session.js"></script>
+  <script src="login.js"></script>
+</body>
+</html>

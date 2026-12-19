@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard | GarmentsOMS Production</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+  <link rel="stylesheet" href="../shared/dashboard.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in; data-portal picks the side menu -->
+<body class="checking one-screen" data-portal="production">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today" id="today"></p>
+          <h1><span class="name" id="greeting">Dashboard</span></h1>
+        </div>
+        <button type="button" class="btn btn-outline" id="refreshBtn">Refresh</button>
+      </header>
+
+      <!-- To do now + sections: drawn by ../shared/staff-dashboard.js -->
+      <div class="dashboard" id="dashboard"><div class="empty"><p>Loading…</p></div></div>
+    </main>
+  </div>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="../shared/materials-view.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/charts.js"></script>
+  <script src="../shared/staff-dashboard.js"></script>
+</body>
+</html>

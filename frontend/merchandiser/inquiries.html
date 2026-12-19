@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inquiries | GarmentsOMS Merchandiser</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Merchandiser</p>
+          <h1>Buyer <span class="name">Inquiries</span></h1>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+          <input type="search" id="searchInput" placeholder="Search buyer, design or #number">
+        </label>
+      </header>
+
+      <div class="status-tabs" id="statusTabs"></div>
+
+      <div class="work-layout">
+        <!-- 1. Inbox -->
+        <section class="panel inq-list" id="inqList"></section>
+
+        <!-- 2. The design and the buyer -->
+        <section class="panel inq-detail" id="inqDetail"></section>
+
+        <!-- 3. Costing and quotation -->
+        <section class="panel quote-panel" id="quotePanel"></section>
+      </div>
+    </main>
+  </div>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="inquiries.js"></script>
+</body>
+</html>

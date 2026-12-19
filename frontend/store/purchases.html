@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchases | GarmentsOMS Store</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+  <link rel="stylesheet" href="../shared/staff.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by ../shared/portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today">Store Officer</p>
+          <h1><span class="name">Purchases</span></h1>
+        </div>
+        <div class="top-actions">
+          <label class="search">
+            <svg viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></svg>
+            <input type="search" id="searchInput" placeholder="Search purchases">
+          </label>
+          <button type="button" class="btn btn-dark" id="newPurchaseBtn">
+            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New purchase
+          </button>
+        </div>
+      </header>
+
+      <div class="status-tabs" id="statusTabs"></div>
+
+      <div class="work-layout">
+        <!-- 1. All purchases -->
+        <section class="panel inq-list" id="purchaseList"></section>
+
+        <!-- 2. The purchase: supplier, lines, total -->
+        <section class="panel inq-detail" id="purchaseDetail"></section>
+
+        <!-- 3. Receive or cancel -->
+        <section class="panel quote-panel" id="actionPanel"></section>
+      </div>
+    </main>
+  </div>
+
+  <!-- New purchase -->
+  <dialog class="confirm sample-dialog purchase-dialog" id="purchaseBox">
+    <form id="purchaseForm" novalidate>
+      <h3>New purchase</h3>
+      <p>Order materials from a supplier. They go into stock when you mark the purchase received.</p>
+      <p class="for-order" id="pForOrder" hidden></p>
+
+      <div class="dialog-row">
+        <div class="field">
+          <label for="pSupplier">Supplier</label>
+          <select id="pSupplier"></select>
+          <small class="error" data-for="supplierId"></small>
+        </div>
+        <div class="field">
+          <label for="pExpected">Expected on <span class="muted">(optional)</span></label>
+          <input type="date" id="pExpected">
+          <small class="error" data-for="expectedDate"></small>
+        </div>
+      </div>
+
+      <div class="line-head"><span>Material</span><span>Quantity</span><span>Price / unit (৳)</span><span>Total</span><span></span></div>
+      <div id="lineRows"></div>
+      <button type="button" class="mini-link" id="addLineBtn">+ add material</button>
+      <small class="error" data-for="lines"></small>
+
+      <div class="field">
+        <label for="pNote">Note <span class="muted">(optional)</span></label>
+        <input type="text" id="pNote" maxlength="255" placeholder="e.g. Quote no. 118, pay on delivery">
+        <small class="error" data-for="note"></small>
+      </div>
+
+      <div class="purchase-total"><span>Total</span><strong id="pTotal">৳0.00</strong></div>
+
+      <p class="form-message" id="purchaseMessage" role="status"></p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-outline" id="purchaseCancel">Cancel</button>
+        <button type="submit" class="btn btn-dark" id="purchaseSave">Place order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="../shared/materials-view.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="purchases.js"></script>
+</body>
+</html>

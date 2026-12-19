@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buyer Dashboard | GarmentsOMS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared/portal.css">
+</head>
+<!-- "checking" hides the page until we know who is logged in -->
+<body class="buyer-portal checking one-screen">
+
+  <div class="app">
+
+    <!-- Side menu: drawn by portal.js -->
+    <aside class="sidebar" id="sidebar"></aside>
+
+    <!-- ================= Main ================= -->
+    <main class="main">
+      <header class="top">
+        <div>
+          <p class="today" id="today"></p>
+          <h1><span id="greeting">Welcome</span>, <span class="name" id="firstName">…</span></h1>
+        </div>
+        <button type="button" class="btn btn-outline" data-logout>Log out</button>
+      </header>
+
+      <!-- Design Studio teaser -->
+      <section class="studio-card">
+        <div class="studio-text">
+          <p class="kicker">Design Studio</p>
+          <h2>Design the garment.<br><span>We produce it.</span></h2>
+          <p>Choose the garment, fabric, colour and printing, add your logo,
+             then send it to us for a price.</p>
+          <a href="studio.html" class="btn btn-camel">Open Design Studio
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="studio-photo">
+          <img src="../assets/images/collection-tshirts.jpg" alt="Model in a black T-shirt">
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="steps">
+        <div class="step">
+          <span class="step-no">01</span>
+          <strong>Design</strong>
+          <small>Build your garment in the studio</small>
+        </div>
+        <div class="step">
+          <span class="step-no">02</span>
+          <strong>Get a quote</strong>
+          <small>Our team prices your design</small>
+        </div>
+        <div class="step">
+          <span class="step-no">03</span>
+          <strong>Confirm order</strong>
+          <small>Accept the quote to place the order</small>
+        </div>
+        <div class="step">
+          <span class="step-no">04</span>
+          <strong>Track</strong>
+          <small>Follow it from cutting to shipping</small>
+        </div>
+      </section>
+
+      <!-- Latest orders: filled in by dashboard.js -->
+      <section class="panel orders-panel">
+        <div class="panel-head row">
+          <h3>Your orders</h3>
+          <a href="orders.html" class="panel-link" id="allOrdersLink" hidden>View all</a>
+        </div>
+        <div class="recent-orders" id="recentOrders"></div>
+        <div class="empty" id="noOrders">
+          <svg viewBox="0 0 24 24"><path d="M3 7h13v10H3zM16 10h3.5L21 13v4h-5M7 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM17 19.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/></svg>
+          <p><strong>No orders yet.</strong> Your designs, quotes and orders will show up here.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="../shared/portal.js"></script>
+  <script src="portal.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="../shared/order-view.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

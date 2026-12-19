@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surplus Shop | GarmentsOMS</title>
+  <meta name="description" content="Export-made menswear with small flaws, sold below the regular price.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header class="shop-header" id="shopHeader"></header>
+
+  <main class="shop-main">
+    <!-- What the shop is -->
+    <section class="shop-intro">
+      <div>
+        <p class="kicker"><span class="dot"></span> Factory Surplus</p>
+        <h1>Export-made menswear, <em>small flaws</em>, smaller prices.</h1>
+        <p class="intro-text">Every piece here was made for an export order and checked by our quality team.
+          The ones with a small flaw stay in Bangladesh and are sold here, below the regular price.
+          The grade tells you how big the flaw is. A1 pieces are perfect spares left over from an export order.</p>
+      </div>
+      <ul class="grade-key" id="gradeKey" aria-label="Grades">
+        <li><b class="grade-pill g-a1">A1</b><span><strong>Perfect</strong> · spare export pieces</span></li>
+        <li><b class="grade-pill g-a2">A2</b><span><strong>Like new</strong> · 20% off</span></li>
+        <li><b class="grade-pill g-b">B</b><span><strong>Small flaw</strong> · 40% off</span></li>
+        <li><b class="grade-pill g-c">C</b><span><strong>Seconds</strong> · 60% off</span></li>
+      </ul>
+    </section>
+
+    <!-- Collections (the landing page's Featured Collections link here) -->
+    <nav class="collection-tabs" id="collectionTabs" aria-label="Collections"></nav>
+
+    <!-- Every kind of garment in this collection, with how many products are in stock -->
+    <nav class="type-row" id="typeRow" aria-label="Garment type"></nav>
+
+    <div class="filter-row">
+      <p class="result-count" id="resultCount"></p>
+      <div class="grade-filter" id="gradeFilter" role="group" aria-label="Grade"></div>
+    </div>
+
+    <section class="product-grid" id="productGrid" aria-live="polite"></section>
+  </main>
+
+  <!-- One product: photo, flaw, sizes, add to cart -->
+  <dialog class="product-dialog" id="productBox" aria-labelledby="productTitle"></dialog>
+
+  <script src="../shared/session.js"></script>
+  <script src="../shared/garments.js"></script>
+  <script src="../shared/inquiry-view.js"></script>
+  <script src="../shared/notifications.js"></script>
+  <script src="shop-common.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

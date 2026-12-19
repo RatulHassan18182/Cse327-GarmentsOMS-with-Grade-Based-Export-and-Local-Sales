@@ -1,0 +1,20 @@
+{
+  "server": {
+    "port": 8080,
+    "frontendDir": "../frontend",
+    "siteUrl": "http://garmentsoms:8080"
+  },
+  "database": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "garmentoms_app",
+    "password": "YOUR_DB_PASSWORD",
+    "name": "garmentoms_bd"
+  },
+  "email": {
+    "smtpUrl": "smtps://smtp.gmail.com:465",
+    "user": "YOUR_GMAIL@gmail.com",
+    "password": "YOUR_16_LETTER_APP_PASSWORD",
+    "from": "YOUR_GMAIL@gmail.com"
+  }
+}
